@@ -1,0 +1,37 @@
+{
+  "name": "easyfinger-browser",
+  "version": "0.1.0",
+  "description": "指纹浏览器 - Anti-detect browser based on Electron + Chromium",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
+    "build": "electron-vite build",
+    "pack": "electron-vite build && electron-builder --win --config",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "electron": "^33.2.0",
+    "electron-vite": "^2.3.0",
+    "@electron-toolkit/preload": "^3.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0",
+    "zustand": "^5.0.0",
+    "better-sqlite3": "^11.6.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/uuid": "^10.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.3",
+    "tailwindcss": "^3.4.15",
+    "postcss": "^8.4.49",
+    "autoprefixer": "^10.4.20",
+    "electron-builder": "^25.1.8",
+    "@vitejs/plugin-react": "^4.3.4"
+  }
+}

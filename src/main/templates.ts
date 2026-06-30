@@ -1,0 +1,155 @@
+import { FingerprintTemplate, FingerprintConfig } from '../shared/types'
+
+const templates: FingerprintTemplate[] = [
+  {
+    id: 'win11-chrome130',
+    name: 'Windows 11 + Chrome 130',
+    description: '1920x1080, America/New_York, en-US, 8GB RAM',
+    config: {
+      os: 'windows',
+      userAgent:
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+      screenWidth: 1920,
+      screenHeight: 1080,
+      screenDepth: 24,
+      timezone: 'America/New_York',
+      locale: 'en-US',
+      languages: ['en-US', 'en'],
+      webglVendor: 'Google Inc. (Intel)',
+      webglRenderer:
+        'ANGLE (Intel, Intel(R) UHD Graphics Direct3D11 vs_5_0 ps_5_0)',
+      fonts: ['Arial', 'Calibri', 'Consolas', 'Georgia', 'Segoe UI', 'Times New Roman', 'Verdana'],
+      deviceMemory: 8,
+      hardwareConcurrency: 8,
+      canvasNoise: true,
+      canvasNoiseLevel: 0.05,
+      audioNoise: true,
+      audioNoiseLevel: 0.0001,
+      webRTCEnabled: false,
+      doNotTrack: false,
+      clientRectsNoise: false,
+    },
+  },
+  {
+    id: 'win10-chrome120',
+    name: 'Windows 10 + Chrome 120',
+    description: '1366x768, Asia/Shanghai, zh-CN, 4GB RAM',
+    config: {
+      os: 'windows',
+      userAgent:
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      screenWidth: 1366,
+      screenHeight: 768,
+      screenDepth: 24,
+      timezone: 'Asia/Shanghai',
+      locale: 'zh-CN',
+      languages: ['zh-CN', 'zh'],
+      webglVendor: 'Google Inc. (Intel)',
+      webglRenderer:
+        'ANGLE (Intel, Intel(R) HD Graphics 620 Direct3D11 vs_5_0 ps_5_0)',
+      fonts: ['Arial', 'Calibri', 'Consolas', 'Georgia', 'Segoe UI', 'Times New Roman', 'Verdana'],
+      deviceMemory: 4,
+      hardwareConcurrency: 4,
+      canvasNoise: true,
+      canvasNoiseLevel: 0.05,
+      audioNoise: true,
+      audioNoiseLevel: 0.0001,
+      webRTCEnabled: false,
+      doNotTrack: false,
+      clientRectsNoise: false,
+    },
+  },
+  {
+    id: 'macos-ventura-safari17',
+    name: 'macOS Ventura + Safari 17',
+    description: '1512x982, Europe/London, en-GB, 8GB RAM',
+    config: {
+      os: 'macos',
+      userAgent:
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15',
+      screenWidth: 1512,
+      screenHeight: 982,
+      screenDepth: 24,
+      timezone: 'Europe/London',
+      locale: 'en-GB',
+      languages: ['en-GB', 'en'],
+      webglVendor: 'Apple Inc.',
+      webglRenderer: 'Apple M2',
+      fonts: ['Arial', 'Avenir', 'Courier New', 'Helvetica', 'Menlo', 'Times New Roman'],
+      deviceMemory: 8,
+      hardwareConcurrency: 8,
+      canvasNoise: true,
+      canvasNoiseLevel: 0.05,
+      audioNoise: true,
+      audioNoiseLevel: 0.0001,
+      webRTCEnabled: false,
+      doNotTrack: true,
+      clientRectsNoise: false,
+    },
+  },
+  {
+    id: 'macos-sonoma-chrome130',
+    name: 'macOS Sonoma + Chrome 130',
+    description: '1920x1080, America/New_York, en-US, 8GB RAM',
+    config: {
+      os: 'macos',
+      userAgent:
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+      screenWidth: 1920,
+      screenHeight: 1080,
+      screenDepth: 24,
+      timezone: 'America/New_York',
+      locale: 'en-US',
+      languages: ['en-US', 'en'],
+      webglVendor: 'Apple Inc.',
+      webglRenderer: 'Apple M2 Pro',
+      fonts: ['Arial', 'Avenir', 'Courier New', 'Helvetica', 'Menlo', 'Times New Roman'],
+      deviceMemory: 8,
+      hardwareConcurrency: 8,
+      canvasNoise: true,
+      canvasNoiseLevel: 0.05,
+      audioNoise: true,
+      audioNoiseLevel: 0.0001,
+      webRTCEnabled: false,
+      doNotTrack: false,
+      clientRectsNoise: false,
+    },
+  },
+  {
+    id: 'linux-chrome130',
+    name: 'Linux Ubuntu + Chrome 130',
+    description: '1920x1080, UTC, en-US, 8GB RAM, 4 cores',
+    config: {
+      os: 'linux',
+      userAgent:
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+      screenWidth: 1920,
+      screenHeight: 1080,
+      screenDepth: 24,
+      timezone: 'UTC',
+      locale: 'en-US',
+      languages: ['en-US', 'en'],
+      webglVendor: 'Google Inc. (Intel)',
+      webglRenderer: 'Mesa DRI Intel(R) HD Graphics (KBL GT2)',
+      fonts: ['DejaVu Sans', 'Liberation Sans', 'Noto Sans', 'Ubuntu'],
+      deviceMemory: 8,
+      hardwareConcurrency: 4,
+      canvasNoise: true,
+      canvasNoiseLevel: 0.05,
+      audioNoise: true,
+      audioNoiseLevel: 0.0001,
+      webRTCEnabled: false,
+      doNotTrack: false,
+      clientRectsNoise: false,
+    },
+  },
+]
+
+export function getBuiltinTemplates(): FingerprintTemplate[] {
+  return templates
+}
+
+export function getTemplateById(id: string): FingerprintConfig | undefined {
+  const template = templates.find((t) => t.id === id)
+  return template?.config
+}
