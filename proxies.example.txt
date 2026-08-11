@@ -1,0 +1,23 @@
+# Example proxy list for scripts/check-proxies.mjs
+#
+# Copy this file to proxies.txt and put your real proxies there.
+# proxies.txt is gitignored — never commit real proxy credentials.
+#
+# One proxy per line. Blank lines are skipped, "#" starts a comment.
+# All four formats below are accepted; the scheme defaults to http.
+
+# scheme://user:pass@host:port
+http://exampleuser:examplepass@198.51.100.10:3129
+http://exampleuser:examplepass@198.51.100.11:3129
+
+# socks5 works too
+socks5://exampleuser:examplepass@198.51.100.12:1080
+
+# host:port:user:pass
+198.51.100.13:3129:exampleuser:examplepass
+
+# user:pass@host:port (scheme defaults to http)
+exampleuser:examplepass@198.51.100.14:3129
+
+# host:port, for proxies with no authentication
+198.51.100.15:3129
