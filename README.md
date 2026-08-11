@@ -34,11 +34,49 @@ npm run build
 npm run pack
 ```
 
+## Proxy Connectivity Check
+
+`scripts/check-proxies.mjs` tests a list of proxies for reachability, authentication, and exit IP, and reports latency. It has no dependencies and needs no build step, so it runs straight from a checkout with Node 20+.
+
+```bash
+cp proxies.example.txt proxies.txt   # then put your real proxies in proxies.txt
+node scripts/check-proxies.mjs proxies.txt
+```
+
+Useful options:
+
+```bash
+node scripts/check-proxies.mjs proxies.txt \
+  --concurrency 100 \        # parallel checks (default 50)
+  --timeout 8000 \           # per-attempt timeout in ms (default 10000)
+  --retries 1 \              # retry failures before calling them dead (default 1)
+  --url https://api.ipify.org/ \  # probe URL (default http://api.ipify.org/)
+  --json proxy-check.json \  # full machine-readable results
+  --csv proxy-check.csv \
+  --only-ok                  # list only working proxies
+```
+
+Accepted line formats (blank lines skipped, `#` starts a comment):
+
+```text
+http://user:pass@host:port
+socks5://user:pass@host:port
+host:port:user:pass
+user:pass@host:port
+host:port
+```
+
+Each proxy is reported as working, or with the reason it failed: `auth rejected`, `connection refused`, `timed out`, `DNS failure`, `forbidden (403)`, `proxy returned error`, or `unexpected response`. The summary breaks results down by failure type, latency percentiles, distinct exit IPs, and — when a list mixes several accounts — a per-account success rate. Passwords are never printed and never written to the JSON or CSV output.
+
+An HTTP proxy is probed with an absolute-URI request when the probe URL is `http://`, and via `CONNECT` plus TLS when it is `https://`. SOCKS5 proxies use the RFC 1928/1929 handshake with username/password auth. Exit code is `2` if no proxy in the list works.
+
 ## Sensitive Data
 
 Do not commit real profile data, proxy accounts, passwords, API tokens, cookies, local databases, generated mihomo config files, or `.env` files. Runtime data belongs in Electron `userData`, local `profiles/`, or machine-local configuration files that are ignored by Git.
 
 The committed source only contains schema fields and UI controls for credentials. Actual proxy usernames and passwords are stored in the local runtime database when the app is used.
+
+This repository is public. Proxy list files (`proxies.txt`, `proxies*.txt`, `proxy-list*.txt`, `*.proxies.txt`) and check output (`proxy-check*.json`, `proxy-check*.csv`) are gitignored so real credentials stay local; only the placeholder `proxies.example.txt` is committed. If proxy credentials ever do land in a commit, treat them as compromised and rotate them — removing them in a later commit does not remove them from the history.
 
 ## Project Layout
 

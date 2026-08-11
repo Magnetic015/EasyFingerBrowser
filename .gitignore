@@ -21,6 +21,15 @@ profiles/
 *.local
 *.log
 
+# Local proxy lists and check output — these hold real proxy credentials
+proxies.txt
+proxies*.txt
+proxy-list*.txt
+*.proxies.txt
+proxy-check*.json
+proxy-check*.csv
+!proxies.example.txt
+
 # Electron/user runtime artifacts
 userData/
 logs/
